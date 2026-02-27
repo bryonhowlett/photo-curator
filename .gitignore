@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.photo-curator.db
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# App runtime artifacts
+test-photos/
+.photo-trash/
+
+# Editor
+.vscode/
+.idea/

@@ -10,10 +10,22 @@ echo "  Photo Curator"
 echo "================================================"
 echo ""
 
+# ── Resolve Python (prefer local .venv, fall back to system python/python3) ───
+if [ -f "$SCRIPT_DIR/.venv/Scripts/python.exe" ]; then
+  PYTHON="$SCRIPT_DIR/.venv/Scripts/python.exe"   # Windows venv
+elif [ -f "$SCRIPT_DIR/.venv/bin/python" ]; then
+  PYTHON="$SCRIPT_DIR/.venv/bin/python"            # Unix venv
+elif command -v python3 &>/dev/null; then
+  PYTHON="python3"
+else
+  PYTHON="python"
+fi
+echo "Using Python: $PYTHON"
+
 # ── Backend setup ─────────────────────────────────────────────────────────────
 echo "[1/3] Installing Python dependencies…"
 cd "$SCRIPT_DIR/backend"
-pip install -r requirements.txt --quiet
+"$PYTHON" -m pip install -r requirements.txt --quiet
 
 # ── Frontend setup ────────────────────────────────────────────────────────────
 echo "[2/3] Installing Node dependencies…"
@@ -25,7 +37,7 @@ echo "[3/3] Starting servers…"
 echo ""
 
 cd "$SCRIPT_DIR/backend"
-python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload &
+"$PYTHON" -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload &
 BACKEND_PID=$!
 
 cd "$SCRIPT_DIR/frontend"
